@@ -15,13 +15,6 @@ pipeline {
 
     stages {
 
-        stage('Checkout') {
-            steps {
-                git branch: 'main',
-                    url: 'https://github.com/Medonati/expense-tracker-devops.git'
-            }
-        }
-
         stage('Install Dependencies') {
             steps {
                 dir('app/backend') {
