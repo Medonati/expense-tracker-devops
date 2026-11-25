@@ -214,6 +214,83 @@ pipeline {
                 '''
             }
         }
+
+
+        stage('Update GitOps Configuration') {
+            when {
+                buildingTag()
+            }
+
+            steps {
+                dir('gitops') {
+                    // Keep the tagged release workspace untouched.
+                    deleteDir()
+
+                    // Fetch the latest main branch using the GitOps credential.
+                    git branch: 'main',
+                        credentialsId: 'jenkins-gitops-write',
+                        url: 'https://github.com/Medonati/expense-tracker-devops.git'
+
+                    // Update and validate the GitOps configuration.
+                    sh '''
+                        set -eu
+
+                        echo "Updating GitOps images to release $IMAGE_TAG"
+
+                        python3 ../scripts/update-kustomize-images.py "$IMAGE_TAG"
+
+                        echo "Validating rendered Kubernetes manifests..."
+                        kubectl kustomize kubernetes/ > /dev/null
+
+
+                        if git diff --quiet -- kubernetes/kustomization.yaml; then
+                            echo "GitOps configuration already uses release $IMAGE_TAG"
+                        else
+                            git config user.name "Jenkins GitOps Automation"
+                            git config user.email "jenkins-gitops@localhost"
+
+                            git add kubernetes/kustomization.yaml
+
+                            git commit -m "chore(gitops): deploy Expense Tracker $IMAGE_TAG"
+                        fi
+                    '''
+
+                    // Authenticate the push without embedding the token in the Git URL.
+                    withCredentials([
+                        usernamePassword(
+                            credentialsId: 'jenkins-gitops-write',
+                            usernameVariable: 'GIT_USERNAME',
+                            passwordVariable: 'GIT_TOKEN'
+                        )
+                    ]) {
+                        sh '''
+                            set +x
+
+                            ASKPASS_SCRIPT="$(mktemp)"
+                            trap 'rm -f "$ASKPASS_SCRIPT"' EXIT
+
+                            cat > "$ASKPASS_SCRIPT" <<'EOF'
+#!/bin/sh
+case "$1" in
+    *Username*) printf '%s\\n' "$GIT_USERNAME" ;;
+    *Password*) printf '%s\\n' "$GIT_TOKEN" ;;
+    *) exit 1 ;;
+esac
+EOF
+
+                            chmod 700 "$ASKPASS_SCRIPT"
+
+                            export GIT_ASKPASS="$ASKPASS_SCRIPT"
+                            export GIT_TERMINAL_PROMPT=0
+
+                            echo "Pushing GitOps configuration to main..."
+
+                            git push origin HEAD:main
+                        '''
+                    }
+                }
+            }
+        }
     }
 
     post {
