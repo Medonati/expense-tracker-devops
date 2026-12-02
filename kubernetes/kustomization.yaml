@@ -16,7 +16,7 @@ resources:
 
 images:
   - name: 748241639517.dkr.ecr.us-east-1.amazonaws.com/expense-tracker-dev-backend
-    newTag: "1.0.7"
+    newTag: "1.0.8"
   - name: 748241639517.dkr.ecr.us-east-1.amazonaws.com/expense-tracker-dev-frontend
-    newTag: "1.0.7"
+    newTag: "1.0.8"
 
