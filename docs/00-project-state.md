@@ -6,12 +6,12 @@
 
 ## Project purpose
 
-This repository combines a full-stack Expense Tracker application with practical DevOps implementation and learning records. It is used to explore how application source moves through containerization, CI, artifact publishing, infrastructure provisioning, orchestration, GitOps delivery and observability.
+This repository combines a full-stack Expense Tracker application with an integrated DevOps engineering implementation. It demonstrates how application source moves through containerization, automated CI, artifact publishing, infrastructure provisioning, Kubernetes orchestration, GitOps-based continuous delivery and observability.
 
 It serves as:
 - An application delivery project.
 - A DevOps engineering portfolio.
-- A technical handbook and troubleshooting record.
+- A technical engineering handbook and troubleshooting record.
 - Evidence of implementation decisions, experiments and verification.
 
 ## Application and platform components
@@ -70,15 +70,15 @@ The workflow above describes the capstone architecture and recorded release exer
 
 ## Environment and operational boundaries
 
-This repository has been developed across local Linux virtual-machine, Docker and Minikube lab environments, alongside AWS infrastructure exercises. Environment details have changed over the course of the mentorship; older chapter notes may describe the environment at the time of that experiment.
+The implementation spans local Linux virtual-machine, Docker and Minikube validation environments, alongside AWS infrastructure work. Environment details evolved as the platform developed; older chapter notes may describe the environment and configuration at the time of that implementation stage.
 
-Kubernetes and Argo CD exercises are local-lab work. They should not be presented as a managed production Kubernetes service or as evidence of a highly available production deployment.
+Kubernetes and Argo CD delivery workflows were implemented and validated in a local Minikube environment. They demonstrate production-oriented orchestration and GitOps practices, but should not be represented as a managed production Kubernetes service or proof of a highly available production deployment.
 
 Runtime health is time-dependent. Pod status, image tags, cluster state, monitoring targets and cloud resources must be checked in the relevant environment before making a current operational claim.
 
 ## Terraform and cloud notes
 
-The repository contains Terraform labs for local resources and AWS infrastructure. The AWS lab includes reusable modules for networking, security, compute, storage and ECR, plus a development environment configuration. These files demonstrate infrastructure definitions; their presence does not prove that resources are currently provisioned or that they remain active.
+The repository contains Terraform labs for local resources and AWS infrastructure. The AWS lab includes reusable modules for networking, security, compute, storage and ECR, plus a development environment configuration. These files demonstrate infrastructure-as-code implementation; their presence does not prove that resources are currently provisioned or remain active.
 
 Review the relevant Terraform plan and state in the intended environment before applying changes. Keep state, credentials and populated variable files private. Do not commit secrets or local Terraform state.
 
@@ -109,6 +109,6 @@ See [the handbook index](README.md) and [the 12-phase roadmap](DEVOPS-ROADMAP.md
 
 - Understand before automating.
 - Verify before assuming.
-- Use controlled failure experiments to learn system behaviour.
+- Use controlled failure experiments to understand system behaviour.
 - Prefer evidence from commands, tests, logs, manifests and runtime state.
 - Document the reasoning and trade-offs, not just the final command.
