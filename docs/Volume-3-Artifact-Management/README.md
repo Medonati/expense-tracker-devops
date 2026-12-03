@@ -4,9 +4,9 @@
 
 This volume focuses on managing Docker artifacts throughout their lifecycle — from building and optimizing images to securing, versioning, distributing, tracing, and eventually cleaning them up.
 
-The goal is to move beyond simply knowing Docker commands and understand the reasoning behind artifact-management decisions in a real DevOps workflow.
+The engineering objective is to manage container images as controlled release artifacts, applying the identity, security, traceability and lifecycle practices expected in a robust DevOps delivery workflow.
 
-## What We Covered
+## Artifact Management Implementation
 
 ### 01 — Artifact Management
 
@@ -16,7 +16,7 @@ Introduced container images as build artifacts and established the importance of
 
 Compared standard Node.js images with slim variants and examined how base-image selection affects image size.
 
-We learned that image optimization is a trade-off involving:
+Image optimization requires balancing:
 
 - Image size
 - Security surface
@@ -113,7 +113,7 @@ Cleanup was performed selectively rather than using broad destructive pruning.
 
 MongoDB volumes were preserved because they contained persistent data, while unused anonymous volumes were removed after verification.
 
-## Key Principles
+## Artifact Management Principles
 
 ### Build Once, Distribute the Artifact
 
