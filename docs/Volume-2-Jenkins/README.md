@@ -2,7 +2,7 @@
 
 ## Overview
 
-This volume documents the introduction of Jenkins as a Continuous Integration platform for the Expense Tracker application. It covers the engineering purpose of CI, pipeline design, source validation, automated tests, Docker integration, credentials and artifact publishing.
+This volume documents Jenkins as the Continuous Integration platform for the Expense Tracker delivery workflow. It covers pipeline architecture, Pipeline as Code, source validation, automated tests, Docker integration, credential handling and artifact publishing.
 
 ## What the volume covers
 
@@ -36,4 +36,4 @@ The individual chapter files preserve pipeline evolution, automated testing, art
 
 **Volume 2 — Jenkins and Continuous Integration: Completed.**
 
-The Jenkins work established automated validation and artifact publishing foundations that were extended by the later ECR and GitOps capstone workflow.
+The Jenkins implementation established automated validation and artifact publishing workflows, later extended through ECR integration and the GitOps-driven capstone release pipeline.
