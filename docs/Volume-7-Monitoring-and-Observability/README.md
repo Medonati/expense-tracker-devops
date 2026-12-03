@@ -4,9 +4,9 @@
 
 This volume documents how the Expense Tracker application and its supporting environment can be observed using logs, health signals and metrics. It explores the role of monitoring after an application has been containerized and deployed.
 
-The work covers monitoring fundamentals, application and container health, Prometheus metrics collection, Grafana visualization, alerting and investigation of operational signals.
+The implementation covers application and container health, Prometheus metrics collection, Grafana visualization, alert rules and the investigation of operational signals.
 
-## Objectives
+## Observability Engineering Objectives
 
 - Understand the difference between monitoring and observability.
 - Use application logs and health endpoints when investigating failures.
@@ -84,4 +84,4 @@ The Kubernetes scrape target is lab-network-specific and should be checked befor
 
 **Volume 7 — Monitoring and Observability: Completed.**
 
-The volume established practical experience with Prometheus configuration, application and host metrics, Grafana visualization, alert rules and monitoring-based investigation. It provides the observability foundation used by the later GitOps and production-like pipeline work.
+The volume implemented the observability foundation used by the GitOps and production-style delivery workflow: Prometheus configuration, application and host metrics, Grafana visualization, alert rules and monitoring-based operational investigation.
