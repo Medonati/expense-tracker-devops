@@ -248,8 +248,8 @@ Volume-8-GitOps/
 ├── 03-Declarative-Kubernetes-State.md
 ├── 04-GitOps-Tooling-and-Controller-Installation.md
 ├── 05-Connect-Git-to-Kubernetes.md
-├── 06-Automated-Synchronization-and-Reconciliation.md
-├── 07-GitOps-Drift-Detection-and-Recovery.md
+├── 06-automated-synchronization-and-reconciliation.md
+├── 07-drift-detection-and-recovery.md
 ├── 08-GitOps-Security-and-Operational-Practices.md
 ├── 09-End-to-End-GitOps-Workflow.md
 └── README.md
