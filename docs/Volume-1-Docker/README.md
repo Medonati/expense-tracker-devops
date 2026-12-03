@@ -2,7 +2,7 @@
 
 ## Overview
 
-This volume establishes the containerization foundation for the Expense Tracker DevOps project. It records the engineering reasoning, implementation, controlled experiments and troubleshooting involved in packaging and operating a multi-container application.
+This volume establishes the containerization foundation for the Expense Tracker delivery platform. It documents the architecture and implementation of Docker images, container networking, persistent data, health checks and multi-container application operations, including controlled failure investigation and troubleshooting.
 
 ## Topics covered
 
@@ -23,10 +23,10 @@ This volume establishes the containerization foundation for the Expense Tracker 
 
 ## Documentation
 
-The chapter files and supporting architecture notes in this directory preserve the detailed implementation and experiments. See [the handbook index](../README.md) for the complete nine-volume learning sequence.
+The chapter files and supporting architecture notes in this directory preserve the detailed implementation and experiments. See [the handbook index](../README.md) for the complete nine-volume engineering implementation.
 
 ## Outcome
 
 **Volume 1 — Docker Fundamentals: Completed.**
 
-This volume provided the containerization foundation for the later Jenkins, artifact, Terraform, application integration and Kubernetes work. It is the first of nine documentation volumes, not the current mentorship phase.
+This volume established the container runtime foundation used by the Jenkins pipelines, artifact workflows, Terraform-managed infrastructure, full-stack deployment and Kubernetes orchestration. It is the first of nine documentation volumes, not the current roadmap phase.
