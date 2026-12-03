@@ -1,648 +1,157 @@
-# DevOps Learning Roadmap
+# DevOps Engineering Roadmap
 
 ## Expense Tracker DevOps Project
 
-This roadmap defines the progression of the Expense Tracker DevOps mentorship project.
+This is the source-of-truth roadmap for the mentorship. It defines twelve phases from application understanding through a production-like delivery pipeline.
 
-The objective is not simply to learn individual tools, but to progressively build an understanding of how software moves from source code to a tested, secured, versioned, deployable, monitored application.
+The roadmap phases are not numbered one-to-one with the nine documentation volumes. Each volume records a substantial body of work and may cover more than one phase.
 
-The roadmap is intentionally incremental. Each major phase builds on concepts established in the previous phase.
+## Roadmap at a glance
 
----
+| Phase | Focus | Status |
+|---|---|---|
+| 1 | Application Foundation | Completed |
+| 2 | Containerization | Completed |
+| 3 | CI / Jenkins | Completed |
+| 4 | Artifact Management | Completed |
+| 5 | Infrastructure as Code | Completed |
+| 6 | Cloud Infrastructure | Completed |
+| 7 | Continuous Delivery | Completed |
+| 8 | Application Integration | Completed |
+| 9 | Kubernetes | Completed |
+| 10 | Monitoring & Observability | Completed |
+| 11 | GitOps | Completed |
+| 12 | Production-Like DevOps Pipeline | Completed |
 
-# Roadmap
+## Phase 1 — Application Foundation
 
-```text
-Application Understanding
-        │
-        ▼
-Docker Fundamentals
-        │
-        ▼
-Docker Compose
-        │
-        ▼
-Jenkins CI
-        │
-        ▼
-Container Registry
-        │
-        ▼
-Artifact Management & Versioning
-        │
-        ▼
-Container Image Security
-        │
-        ▼
-Terraform
-        │
-        ▼
-AWS Infrastructure
-        │
-        ▼
-Continuous Delivery
-        │
-        ▼
-Frontend Integration
-        │
-        ▼
-Kubernetes
-        │
-        ▼
-Monitoring & Observability
-        │
-        ▼
-GitOps
-        │
-        ▼
-Production-like DevOps Pipeline
-```
+**Objective:** Understand the application before automating its build and delivery.
 
----
+**Focus:** application structure, Node.js runtime, Express API, frontend, MongoDB integration, environment configuration, startup behaviour, health and readiness endpoints.
 
-# Phase 1 — Application Understanding
+**Evidence:** application source under `app/` and foundational application documentation across the handbook.
 
-### Objective
+## Phase 2 — Containerization
 
-Understand the application before automating it.
+**Objective:** Package the application consistently and understand the runtime boundaries of containers.
 
-### Focus
+**Focus:** Dockerfiles, images and layers, build context, .dockerignore, networking, service discovery, volumes, health checks, multi-stage frontend builds and Docker Compose.
 
-* Application structure
-* Backend architecture
-* Frontend architecture
-* Node.js runtime
-* MongoDB integration
-* Environment configuration
-* Health and readiness endpoints
-* Application startup
-* Local development workflow
+**Documentation:** [Volume 1 — Docker](Volume-1-Docker/README.md).
 
-### Status
+## Phase 3 — CI / Jenkins
 
-✅ Completed / ongoing reference
+**Objective:** Automate repeatable source validation, testing and artifact creation.
 
-The backend is currently being used as the primary workload for the DevOps pipeline.
+**Focus:** Jenkins architecture, Pipeline as Code, Jenkins tools, SCM integration, dependency installation, validation, automated tests, Docker integration, credentials and pipeline troubleshooting.
 
----
+**Documentation:** [Volume 2 — Jenkins](Volume-2-Jenkins/README.md).
 
-# Phase 2 — Docker Fundamentals
+## Phase 4 — Artifact Management
 
-### Objective
+**Objective:** Treat container images as identifiable, traceable and controlled release artifacts.
 
-Understand containerization before integrating Docker into CI/CD.
+**Focus:** image optimization, vulnerability scanning and remediation exercises, tags, digests, OCI metadata, provenance, registry publishing, distribution and lifecycle cleanup.
 
-### Focus
+**Documentation:** [Volume 3 — Artifact Management](Volume-3-Artifact-Management/README.md).
 
-* Images vs containers
-* Dockerfile
-* Build context
-* `.dockerignore`
-* Image layers
-* `CMD` vs `ENTRYPOINT`
-* `npm install` vs `npm ci`
-* Development vs production images
-* Multi-stage builds
-* Docker networking
-* Docker volumes
-* Container configuration
-* Environment-specific configuration
-* Docker image optimization
-* Container healthchecks
+## Phase 5 — Infrastructure as Code
 
-### Documentation
+**Objective:** Define infrastructure declaratively and understand Terraform's lifecycle and state model.
 
-```text
-docs/Volume-1-Docker/
-```
+**Focus:** providers, resources, variables, outputs, data sources, dependencies, modules, validation, planning, state, remote state, locking, workspaces and Terraform workflows.
 
-### Status
+**Documentation:** [Volume 4 — Infrastructure as Code](Volume-4-Infrastructure-as-Code/README.md).
 
-✅ Completed
+## Phase 6 — Cloud Infrastructure
 
----
+**Objective:** Apply infrastructure-as-code concepts to AWS resources and understand their operational and cost implications.
 
-# Phase 3 — Docker Compose
+**Focus:** IAM roles and policies, VPC networking, subnets, route tables, internet gateway, security groups, EC2, S3, ECR, remote Terraform state, runtime configuration and cloud troubleshooting.
 
-### Objective
+AWS Free Tier and cost awareness remain constraints for future experimentation. Repository definitions do not prove that resources are currently provisioned or active.
 
-Understand how multiple application services are orchestrated locally.
+**Documentation:** [Volume 4 — Infrastructure as Code](Volume-4-Infrastructure-as-Code/README.md).
 
-### Focus
+## Phase 7 — Continuous Delivery
 
-* Docker Compose
-* Services
-* Networks
-* Volumes
-* Environment variables
-* Backend/database communication
-* Local multi-container development
-* Service dependencies
+**Objective:** Move beyond producing artifacts and introduce controlled deployment, runtime configuration and verification.
 
-### Status
+**Focus:** release and deployment workflows, image distribution, environment configuration, deployment automation, health checks, readiness, rollout verification and recovery.
 
-🟡 Completed / foundation established
+**Documentation:** [Volume 4](Volume-4-Infrastructure-as-Code/README.md), [Volume 5](Volume-5-Frontend-and-Full-Stack-Integration/README.md) and [Volume 9](Volume-9-Production-Like-DevOps-Pipeline/README.md).
 
----
+## Phase 8 — Application Integration
 
-# Phase 4 — Jenkins Continuous Integration
+**Objective:** Integrate the frontend and backend into a complete deployable application.
 
-### Objective
+**Focus:** React build process, Nginx, reverse proxying, frontend/backend communication, API routing, separate application images, ECR distribution, Docker Compose and end-to-end application verification.
 
-Automate application validation and artifact creation.
+**Documentation:** [Volume 5 — Frontend and Full-Stack Integration](Volume-5-Frontend-and-Full-Stack-Integration/README.md).
 
-### Focus
+## Phase 9 — Kubernetes
 
-* Jenkins architecture
-* Jenkins administration
-* Jenkins tools
-* Pipeline as Code
-* Jenkinsfile
-* Pipeline from SCM
-* Dependency installation
-* Source validation
-* Automated testing
-* Jenkins/Docker integration
-* Linux permissions
-* Docker daemon access
+**Objective:** Orchestrate the application workloads and understand desired state, controllers and runtime behaviour.
 
-### Current Pipeline
+**Focus:** Pods, Deployments, ReplicaSets, Services, DNS, ConfigMaps, Secrets, persistent storage, Ingress, scaling, rolling updates, resource requests and limits, probes and troubleshooting.
+
+**Documentation:** [Volume 6 — Kubernetes](Volume-6-Kubernetes-and-Container-Orchestration/README.md).
+
+## Phase 10 — Monitoring & Observability
+
+**Objective:** Observe application and infrastructure behaviour and use evidence to investigate operational problems.
+
+**Focus:** logs, metrics, health, Prometheus, Grafana, Node Exporter, application metrics, scrape targets, alert rules, dashboards and incident investigation.
+
+**Documentation:** [Volume 7 — Monitoring & Observability](Volume-7-Monitoring-and-Observability/README.md).
+
+## Phase 11 — GitOps
+
+**Objective:** Manage Kubernetes deployment configuration declaratively through Git and a reconciliation controller.
+
+**Focus:** desired state, Argo CD, automated synchronization, reconciliation, drift detection, recovery, access control, RBAC, AppProjects and operational security.
+
+**Documentation:** [Volume 8 — GitOps](Volume-8-GitOps/README.md).
+
+## Phase 12 — Production-Like DevOps Pipeline
+
+**Objective:** Integrate the preceding practices into a traceable release and deployment workflow.
+
+**Focus:** release tags, exact source revisions, Jenkins validation and tests, frontend/backend image builds, ECR publishing, artifact digests, GitOps handoff, Argo CD reconciliation, Kubernetes rollout verification, health, monitoring and failure recovery.
+
+**Documentation:** [Volume 9 — Production-Like DevOps Pipeline](Volume-9-Production-Like-DevOps-Pipeline/README.md).
+
+## Completion status
+
+All twelve mentorship phases have been covered and documented across the nine volumes. This status describes completion of the learning and implementation milestones; it is not a claim that a production service is currently running or that every optional production-hardening control is implemented.
+
+The current repository activity is portfolio readiness: checking documentation against implementation, validating links and commands, clarifying environment boundaries, and identifying technical issues that should be addressed separately.
+
+## Milestone workflow
 
 ```text
-Install Dependencies
-        │
-Verify Environment
-        │
-Validate Source
-        │
-Run Tests
-        │
-Build Docker Image
-        │
-Verify Docker Artifact
-        │
-Push Docker Image
+Understand the problem
+        |
+        v
+Study architecture and trade-offs
+        |
+        v
+Implement collaboratively
+        |
+        v
+Test and experiment
+        |
+        v
+Verify with evidence
+        |
+        v
+Document findings
+        |
+        v
+Commit and push
+        |
+        v
+Tag completed volumes
 ```
 
-### Status
-
-🚧 In progress
-
-### Current milestone
-
-**Jenkins → Docker Hub artifact publishing**
-
----
-
-# Phase 5 — Container Registry
-
-### Objective
-
-Move Docker artifacts from the Jenkins host into a centralized registry.
-
-### Focus
-
-* What a container registry is
-* Docker Hub
-* Repository namespaces
-* Image naming
-* Authentication
-* Personal Access Tokens
-* Jenkins Credentials Store
-* `docker login`
-* `docker push`
-* `docker pull`
-
-### Current Repository
-
-```text
-medonati/expense-tracker-backend
-```
-
-### Target Artifact
-
-```text
-medonati/expense-tracker-backend:1.0.0
-```
-
-### Status
-
-🚧 In progress
-
----
-
-# Phase 6 — Artifact Management & Versioning
-
-### Objective
-
-Understand how build artifacts are identified, tracked, promoted, and retained.
-
-### Focus
-
-* Image tags
-* Semantic versioning
-* Build numbers
-* Git commit SHA tags
-* Immutable artifacts
-* `latest` and its limitations
-* Artifact traceability
-* Image promotion
-* Registry lifecycle
-* Reproducible builds
-* Artifact retention
-
-### Example
-
-```text
-medonati/expense-tracker-backend:1.0.0
-medonati/expense-tracker-backend:1.0.1
-medonati/expense-tracker-backend:42
-medonati/expense-tracker-backend:a91f3bc
-```
-
-### Status
-
-⏳ Upcoming
-
----
-
-# Phase 7 — Container Image Security
-
-### Objective
-
-Ensure container images are not only functional but also secure enough to progress toward deployment.
-
-### Focus
-
-* Vulnerability scanning
-* Base image vulnerabilities
-* npm dependency vulnerabilities
-* Image security
-* Minimal base images
-* Non-root containers
-* Security gates in CI
-* Supply-chain security
-* Scan-before-push strategy
-
-### Expected Pipeline Evolution
-
-```text
-Validate
-    ↓
-Test
-    ↓
-Build
-    ↓
-Scan
-    ↓
-Push
-```
-
-### Status
-
-⏳ Upcoming
-
----
-
-# Phase 8 — Terraform
-
-### Objective
-
-Manage infrastructure as code rather than creating infrastructure manually.
-
-### Focus
-
-* Terraform fundamentals
-* Providers
-* Resources
-* Variables
-* Outputs
-* State
-* Data sources
-* Dependencies
-* Terraform workflow
-* Modules
-* Terraform and Git
-* Terraform validation
-* Terraform planning
-* Terraform CI integration
-
-### Status
-
-⏳ Upcoming
-
----
-
-# Phase 9 — AWS Infrastructure
-
-### Objective
-
-Use Terraform to provision and manage cloud infrastructure.
-
-### Focus
-
-* AWS IAM
-* VPC
-* Networking
-* Compute
-* Storage
-* Security groups
-* Load balancing
-* AWS architecture
-* Infrastructure cost awareness
-
-### Constraint
-
-AWS Free Tier usage will be treated as a project constraint.
-
-Resources will be selected carefully and unnecessary infrastructure will be avoided.
-
-### Status
-
-⏳ Upcoming
-
----
-
-# Phase 10 — Continuous Delivery
-
-### Objective
-
-Extend CI from artifact creation into controlled deployment.
-
-### Focus
-
-* Build → Test → Scan → Push → Deploy
-* Deployment environments
-* Configuration management
-* Secrets
-* Deployment verification
-* Health checks
-* Readiness checks
-* Rollbacks
-* Deployment strategies
-
-### Status
-
-⏳ Upcoming
-
----
-
-# Phase 11 — Frontend Integration
-
-### Objective
-
-Bring the frontend into the established CI/CD architecture.
-
-### Focus
-
-* Frontend build process
-* Frontend dependencies
-* Frontend testing
-* Frontend Docker image
-* Backend/frontend networking
-* Multi-application Jenkins pipelines
-* Separate frontend and backend artifacts
-
-### Expected Architecture
-
-```text
-Expense Tracker
-│
-├── Backend
-│      ↓
-│   Backend Image
-│
-└── Frontend
-       ↓
-    Frontend Image
-```
-
-### Status
-
-⏳ Upcoming
-
-The frontend is intentionally being introduced after the backend pipeline is stable.
-
----
-
-# Phase 12 — Kubernetes
-
-### Objective
-
-Deploy and orchestrate containerized workloads.
-
-### Focus
-
-* Kubernetes architecture
-* Pods
-* Deployments
-* Services
-* ConfigMaps
-* Secrets
-* Health probes
-* Resource requests and limits
-* Scaling
-* Rolling deployments
-* Networking
-* Kubernetes configuration
-
-### Expected Architecture
-
-```text
-Container Registry
-       │
-       ├── Backend Image
-       │
-       └── Frontend Image
-               │
-               ▼
-          Kubernetes
-```
-
-### Status
-
-⏳ Upcoming
-
----
-
-# Phase 13 — Monitoring & Observability
-
-### Objective
-
-Understand how to observe application and infrastructure behavior after deployment.
-
-### Focus
-
-* Application health
-* Container health
-* Kubernetes health
-* Logs
-* Metrics
-* Resource utilization
-* Alerts
-* Failure investigation
-* Application performance
-* Observability
-
-### Observability Model
-
-```text
-Application
-    │
-    ├── Logs
-    ├── Metrics
-    └── Health
-          │
-          ▼
-    Observability
-```
-
-### Status
-
-⏳ Upcoming
-
----
-
-# Phase 14 — GitOps
-
-### Objective
-
-Introduce declarative, Git-driven deployment and infrastructure management.
-
-### Focus
-
-* Desired state
-* Declarative configuration
-* Git as source of truth
-* Automated reconciliation
-* Deployment synchronization
-* GitOps workflows
-
-### Expected Model
-
-```text
-Developer
-    │
-    ▼
-Git
-    │
-    ▼
-Desired State
-    │
-    ▼
-GitOps Controller
-    │
-    ▼
-Kubernetes
-```
-
-### Status
-
-⏳ Upcoming
-
----
-
-# Final Architecture
-
-The long-term objective is to evolve the project toward a production-like DevOps workflow.
-
-```text
-                         Developer
-                             │
-                             ▼
-                          GitHub
-                             │
-                ┌────────────┴────────────┐
-                │                         │
-           Application              Infrastructure
-                │                         │
-                ▼                         ▼
-             Jenkins                  Terraform
-                │                         │
-        ┌───────┴────────┐                ▼
-        │                │               AWS
-     Backend          Frontend            │
-        │                │                │
-        └───────┬────────┘                │
-                ▼                         │
-          Docker Images                  │
-                │                         │
-                ▼                         │
-        Container Registry                │
-                │                         │
-                └──────────┬──────────────┘
-                           ▼
-                      Kubernetes
-                           │
-                           ▼
-                 Monitoring &
-                 Observability
-                           │
-                           ▼
-                        GitOps
-```
-
----
-
-# Current Position
-
-```text
-Application Understanding       ✅
-Docker Fundamentals             ✅
-Docker Compose                  ✅
-Jenkins CI                      🚧
-Container Registry              🚧
-Artifact Versioning             ⏳
-Image Security                  ⏳
-Terraform                       ⏳
-AWS Infrastructure              ⏳
-Continuous Delivery             ⏳
-Frontend Integration             ⏳
-Kubernetes                      ⏳
-Monitoring & Observability      ⏳
-GitOps                          ⏳
-```
-
-## Immediate Next Steps
-
-```text
-1. Push backend image to Docker Hub
-2. Verify artifact in Docker Hub
-3. Document registry milestone
-4. Learn artifact versioning
-5. Implement image security scanning
-6. Document the security milestone
-7. Begin Terraform
-```
-
----
-
-# Learning Principle
-
-The project follows an incremental engineering approach:
-
-```text
-Learn
-  ↓
-Understand
-  ↓
-Build
-  ↓
-Test
-  ↓
-Troubleshoot
-  ↓
-Capture Evidence
-  ↓
-Document
-  ↓
-Commit
-  ↓
-Tag Major Milestone
-  ↓
-Move Forward
-```
-
-The objective is not to rush through tools.
-
-The objective is to understand **why each component exists, how it interacts with the rest of the system, and what problem it solves**.
+The guiding principle remains: understand before automating, verify before assuming, and document what was actually observed.
