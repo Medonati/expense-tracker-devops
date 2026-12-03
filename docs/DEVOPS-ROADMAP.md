@@ -2,7 +2,7 @@
 
 ## Expense Tracker DevOps Project
 
-This is the source-of-truth roadmap for the mentorship. It defines twelve phases from application understanding through a production-like delivery pipeline.
+This is the source-of-truth roadmap for the Expense Tracker DevOps engineering implementation. It defines twelve phases, progressing from application foundation through infrastructure automation, continuous delivery, Kubernetes, observability, GitOps and an integrated production-style delivery pipeline.
 
 The roadmap phases are not numbered one-to-one with the nine documentation volumes. Each volume records a substantial body of work and may cover more than one phase.
 
@@ -123,7 +123,7 @@ AWS Free Tier and cost awareness remain constraints for future experimentation. 
 
 ## Completion status
 
-All twelve mentorship phases have been covered and documented across the nine volumes. This status describes completion of the learning and implementation milestones; it is not a claim that a production service is currently running or that every optional production-hardening control is implemented.
+All twelve phases have been implemented and documented across the nine volumes. This records completion of the planned engineering scope and production-style delivery workflow; it does not claim that a production service is currently running or that every production-hardening control is implemented.
 
 The current repository activity is portfolio readiness: checking documentation against implementation, validating links and commands, clarifying environment boundaries, and identifying technical issues that should be addressed separately.
 
@@ -154,4 +154,4 @@ Commit and push
 Tag completed volumes
 ```
 
-The guiding principle remains: understand before automating, verify before assuming, and document what was actually observed.
+The engineering principles remain: understand before automating, verify before assuming, and document what was actually observed.
