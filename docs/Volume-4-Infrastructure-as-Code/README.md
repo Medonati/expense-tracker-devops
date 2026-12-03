@@ -2,15 +2,15 @@
 
 **Status:** ✅ COMPLETED
 
-Volume 4 focused on learning Infrastructure as Code (IaC) with Terraform and applying it to provision and manage AWS infrastructure for the Expense Tracker application.
+Volume 4 implemented Infrastructure as Code (IaC) with Terraform to define and manage AWS infrastructure supporting the Expense Tracker application.
 
-The goal was not only to learn Terraform syntax, but to understand how infrastructure can be defined, provisioned, managed, and connected to an application deployment workflow.
+The work covered how infrastructure is declared, modularized, planned, provisioned and managed, and how infrastructure provisioning connects with the application delivery workflow.
 
 ---
 
-## What I Learned
+## Infrastructure Engineering Capabilities Implemented
 
-Throughout this volume, I learned how to:
+The implementation covered the following capabilities:
 
 * Understand Infrastructure as Code and Terraform
 * Configure the AWS Terraform provider
@@ -402,13 +402,13 @@ Deploy
 Document
 ```
 
-I also learned that Terraform, AWS IAM, Docker, ECR, EC2, and Jenkins are not isolated technologies. They can form a complete delivery system when their responsibilities are clearly separated.
+The implementation demonstrates that Terraform, AWS IAM, Docker, ECR, EC2 and Jenkins are connected engineering components in a delivery system, each with a clearly separated responsibility.
 
 ---
 
-## Volume 4 Portfolio Outcome
+## Volume 4 Engineering Outcome
 
-By the end of this volume, I had built and managed a real AWS-based DEV environment for the Expense Tracker application.
+This volume delivered an AWS-based DEV infrastructure implementation for the Expense Tracker application, managed through Terraform and connected to the application deployment workflow.
 
 The project demonstrates experience with:
 
