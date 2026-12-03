@@ -2,11 +2,11 @@
 
 ## Overview
 
-This is the capstone volume of the Expense Tracker DevOps mentorship. It connects source control, Jenkins validation and tests, container image publishing, GitOps configuration updates, Argo CD reconciliation, Kubernetes workloads and observability into one traceable release workflow.
+This is the capstone implementation of the Expense Tracker DevOps platform. It integrates source control, Jenkins validation and tests, container image publishing, GitOps configuration updates, Argo CD reconciliation, Kubernetes workloads and observability into one traceable release workflow.
 
-The capstone demonstrates an integrated engineering workflow in a local Minikube lab with Amazon ECR used for container image distribution. It is a production-like learning project, not a claim that the application is operating as a hardened production service.
+The implementation demonstrates a production-style delivery pipeline, with Kubernetes deployment validation performed in a local Minikube environment and Amazon ECR used for container image distribution. It applies production-oriented engineering practices without claiming that the application is currently operating as a fully hardened production service.
 
-## Release workflow
+## Production-Style Release Workflow
 
 ```text
 GitHub release tag
@@ -122,6 +122,6 @@ The files present in this volume are:
 
 **Volume 9 — Production-Like DevOps Pipeline: Completed.**
 
-The capstone documents a release path from a tagged source revision through validation, testing, traceable image publishing, GitOps configuration handoff, Argo CD reconciliation and Kubernetes verification. The lab context and outstanding operational limitations remain explicit.
+The capstone implements and documents a release path from a tagged source revision through automated validation, testing, traceable image publishing, GitOps configuration handoff, Argo CD reconciliation, Kubernetes rollout verification and observability. The Minikube validation context and outstanding operational hardening requirements remain explicit.
 
 The key principle is that a successful build or image push is not, by itself, a successful application release.
