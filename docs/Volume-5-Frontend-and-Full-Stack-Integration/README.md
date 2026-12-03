@@ -316,7 +316,7 @@ Nginx
 
 ---
 
-## Production Frontend Architecture
+## Production-Style Frontend Architecture
 
 The frontend uses an environment-specific API configuration.
 
@@ -720,7 +720,7 @@ Backend
 MongoDB
 ```
 
-This is a simple lab architecture rather than a production-grade cloud architecture, but it establishes the correct principle of keeping internal application services behind the public entry point.
+This is a deliberately scoped cloud deployment architecture rather than a fully hardened production platform. It applies an important production design principle: keep internal application services behind the public entry point.
 
 ---
 
