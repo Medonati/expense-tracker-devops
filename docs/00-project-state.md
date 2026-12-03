@@ -1,177 +1,114 @@
-# DevOps Engineering Handbook — Project State
+# Expense Tracker DevOps — Project State
 
-> **Current Volume:** Volume 1 – Docker (Completed)
+**Last reviewed:** 3 December 2026  
+**Documentation status:** Nine-volume mentorship handbook completed  
+**Current activity:** Portfolio-readiness review and documentation alignment
 
-**Last Updated:** End of Docker Fundamentals Milestone
+## Project purpose
 
----
+This repository combines a full-stack Expense Tracker application with an integrated DevOps engineering implementation. It demonstrates how application source moves through containerization, automated CI, artifact publishing, infrastructure provisioning, Kubernetes orchestration, GitOps-based continuous delivery and observability.
 
-# Development Environment
+It serves as:
+- An application delivery project.
+- A DevOps engineering portfolio.
+- A technical engineering handbook and troubleshooting record.
+- Evidence of implementation decisions, experiments and verification.
 
-This project is developed and tested inside a dedicated DevOps laboratory rather than directly on the host machine.
+## Application and platform components
 
-## Host Machine
+| Concern | Repository implementation |
+|---|---|
+| Frontend | React application served with Nginx |
+| Backend | Node.js / Express |
+| Database | MongoDB |
+| Containerization | Docker and Docker Compose |
+| CI | Jenkins pipelines |
+| Artifact distribution | Docker Hub and Amazon ECR workflows |
+| Infrastructure as Code | Terraform labs and AWS modules |
+| Orchestration | Kubernetes manifests and Kustomize |
+| GitOps | Argo CD lab workflow |
+| Monitoring | Prometheus, Grafana, Node Exporter configuration |
+| Automation | Bash and Python scripts |
 
-* Operating System: Windows 10 (64-bit)
-* RAM: 8 GB
-* Hypervisor: Oracle VirtualBox
-* Development Tool: Vagrant
+## Repository areas
 
----
+- `app/` — frontend and backend source.
+- `docker/` — application Dockerfiles.
+- Root Compose files and `deploy/` — multi-container and deployment workflows.
+- `terraform/` — local and AWS Terraform labs, environments and reusable modules.
+- `kubernetes/` — application manifests and Kustomize configuration.
+- `helm/` — Helm chart work.
+- `monitoring/` — Prometheus, alert rules and monitoring Compose configuration.
+- `scripts/` — deployment, stack startup and Kustomize image update helpers.
+- `docs/` — nine-volume handbook and project references.
 
-## Virtual Machine
-
-* Operating System: Ubuntu 22.04 LTS (Jammy Jellyfish)
-* Hostname: `devops-lab`
-* Primary User: `vagrant`
-
-The virtual machine serves as the primary development environment to closely resemble a real Linux server.
-
----
-
-## Development Stack
-
-### Version Control
-
-* Git
-* GitHub (SSH Authentication)
-
-### Containerization
-
-* Docker Engine
-* Docker Compose
-
-### Backend
-
-* Node.js 22
-* Express.js
-
-### Database
-
-* MongoDB 4.4
-* Mongoose ODM
-
-### Development Tools
-
-* curl
-* npm
-* Bash
-* VS Code
-
----
-
-# Current Project Architecture
+## Delivery workflow documented by the capstone
 
 ```text
-                    User
-                      │
-                      ▼
-              localhost:3000
-                      │
-                      ▼
-            Backend Container
-                      │
-             Docker Network
-                      │
-                      ▼
-            MongoDB Container
-                      │
-                      ▼
-              Docker Volume
+GitHub release tag
+       |
+       v
+Jenkins: validate and test
+       |
+       v
+Build frontend and backend images
+       |
+       v
+Publish versioned images to Amazon ECR
+       |
+       v
+Update Kustomize image versions in Git
+       |
+       v
+Argo CD reconciles desired state
+       |
+       v
+Kubernetes / Minikube lab
 ```
 
----
+The workflow above describes the capstone architecture and recorded release exercise. A successful image build or push alone is not proof of a healthy deployment; deployment reconciliation and runtime checks are separate verification steps.
 
-# Repository Philosophy
+## Environment and operational boundaries
 
-This repository is intentionally designed as more than a software project.
+The implementation spans local Linux virtual-machine, Docker and Minikube validation environments, alongside AWS infrastructure work. Environment details evolved as the platform developed; older chapter notes may describe the environment and configuration at the time of that implementation stage.
 
-It serves simultaneously as:
+Kubernetes and Argo CD delivery workflows were implemented and validated in a local Minikube environment. They demonstrate production-oriented orchestration and GitOps practices, but should not be represented as a managed production Kubernetes service or proof of a highly available production deployment.
 
-* A production-oriented DevOps project.
-* A personal engineering handbook.
-* A troubleshooting knowledge base.
-* An interview preparation resource.
-* A record of engineering decisions and experiments.
+Runtime health is time-dependent. Pod status, image tags, cluster state, monitoring targets and cloud resources must be checked in the relevant environment before making a current operational claim.
 
-Every milestone includes:
+## Terraform and cloud notes
 
-* Understanding the problem.
-* Implementing the solution.
-* Testing through experimentation.
-* Engineering documentation.
-* Version control.
+The repository contains Terraform labs for local resources and AWS infrastructure. The AWS lab includes reusable modules for networking, security, compute, storage and ECR, plus a development environment configuration. These files demonstrate infrastructure-as-code implementation; their presence does not prove that resources are currently provisioned or remain active.
 
-This ensures that both the implementation and the reasoning behind it are preserved.
+Review the relevant Terraform plan and state in the intended environment before applying changes. Keep state, credentials and populated variable files private. Do not commit secrets or local Terraform state.
 
----
+## Completed documentation volumes
 
-# Engineering Principles
+1. Docker Fundamentals
+2. Jenkins and Continuous Integration
+3. Artifact Management and Versioning
+4. Infrastructure as Code
+5. Frontend and Full-Stack Integration
+6. Kubernetes and Container Orchestration
+7. Monitoring and Observability
+8. GitOps
+9. Production-Like DevOps Pipeline
 
-Throughout this project the following principles guide every technical decision.
+See [the handbook index](README.md) and [the 12-phase roadmap](DEVOPS-ROADMAP.md).
 
-* Understand before automating.
-* Verify before assuming.
-* Failure is a learning opportunity.
-* Build for reproducibility.
-* Containers are disposable.
-* Data should outlive containers.
-* Infrastructure should observe applications.
-* Every tool must solve a real engineering problem before it is introduced.
+## Current portfolio-readiness work
 
----
+- Refresh top-level and component README files.
+- Replace obsolete "planned" and "upcoming" descriptions with accurate implementation summaries.
+- Check internal links and directory references.
+- Review Compose, Terraform, Kubernetes, Jenkins and monitoring documentation against actual files.
+- Identify operational or configuration issues separately from documentation changes.
+- Keep claims evidence-based and make lab/production boundaries explicit.
 
-# Current Progress
+## Working principles
 
-## ✅ Volume 1 — Docker
-
-Completed Chapters
-
-* Chapter 1 — Docker Fundamentals
-* Chapter 2 — Docker Networking
-* Chapter 3 — Docker Volumes
-* Chapter 4 — Docker Health Checks
-
----
-
-## 🔄 Next Volume
-
-### Volume 2 — Continuous Integration
-
-Topics planned include:
-
-* Why Continuous Integration exists.
-* The evolution of software delivery.
-* Jenkins architecture.
-* Building the first CI pipeline.
-* Pipeline stages.
-* Automated builds.
-* Docker image creation.
-* Artifacts.
-* Pipeline best practices.
-
----
-
-# Long-Term Roadmap
-
-After Jenkins, the project will continue through:
-
-* Kubernetes
-* Monitoring
-* Infrastructure as Code (Terraform)
-* AWS Deployment
-* Production-grade DevOps practices
-
-Each volume builds upon the previous one.
-
-Nothing is introduced without first understanding the engineering problem it solves.
-
----
-
-# Mentor's Note
-
-The objective of this project is not to collect tools.
-
-The objective is to develop the ability to reason about systems.
-
-Every experiment, implementation, failure, and architectural decision contributes toward becoming a DevOps engineer capable of designing, operating, and troubleshooting production systems with confidence.
+- Understand before automating.
+- Verify before assuming.
+- Use controlled failure experiments to understand system behaviour.
+- Prefer evidence from commands, tests, logs, manifests and runtime state.
+- Document the reasoning and trade-offs, not just the final command.

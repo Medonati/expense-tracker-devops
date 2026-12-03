@@ -6,9 +6,9 @@ This volume documents the practical deployment, management, scaling, networking,
 
 Building on the earlier Docker, CI/CD, artifact management, Terraform, and application integration work, this volume moves the application from container-based deployment toward orchestration with Kubernetes.
 
-The focus is not only on applying Kubernetes manifests, but also on understanding desired state, observing controller behaviour, conducting controlled failure experiments, and using evidence to investigate application and cluster problems.
+The engineering focus extends beyond applying Kubernetes manifests to managing desired state, observing controller behaviour, conducting controlled failure investigations and using operational evidence to diagnose application and cluster issues.
 
-## Learning Objectives
+## Engineering Objectives
 
 This volume explores how to:
 
@@ -111,11 +111,11 @@ The practical exercises used:
 - MongoDB with Kubernetes configuration and persistent storage.
 - Kubernetes Deployments, ReplicaSets, Services, ConfigMaps, Secrets, PersistentVolumes, PersistentVolumeClaims, Ingress, and health probes.
 
-The environment was a learning lab. Its observed performance and reliability should not be interpreted as a production capacity benchmark or proof of production readiness.
+The environment was a local Minikube validation environment. Its observed performance and reliability should not be interpreted as a production capacity benchmark or proof of production readiness.
 
 ## Outcome
 
-Volume 6 brings the Expense Tracker project into Kubernetes orchestration and records the associated implementation, verification, troubleshooting, and failure experiments.
+Volume 6 implements Kubernetes orchestration for the Expense Tracker application and records workload configuration, deployment verification, operational troubleshooting and controlled failure investigations.
 
 The resulting documentation provides a practical reference for understanding how Kubernetes manages application workloads, network access, configuration, storage, scaling, resource allocation, and application health.
 

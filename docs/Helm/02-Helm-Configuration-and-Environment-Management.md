@@ -106,6 +106,14 @@ This makes the chart reusable while allowing each environment to have its own se
 
 ---
 
+### 2.6 Production values are illustrative, not a production-ready profile
+
+The current `values-production.yaml` overrides only the frontend replica count, backend replica count, and MongoDB PVC size. All other values are inherited from `values.yaml`, including the DEV ECR image repositories and tags, the existing Secret name, and the lab Ingress hostname.
+
+Therefore, rendering with `values-production.yaml` demonstrates Helm values precedence and configuration reuse; it does **not** establish a deployable or production-hardened production environment. Before using a production profile, explicitly review and define environment-specific images, secrets, ingress/DNS/TLS, storage class and backup requirements, resource sizing, security settings, and operational dependencies.
+
+---
+
 ## 3. Helm Installation and Release Management
 
 ### 3.1 Understanding a Helm release

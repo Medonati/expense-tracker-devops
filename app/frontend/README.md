@@ -1,70 +1,70 @@
-# Getting Started with Create React App
+# Expense Tracker Frontend
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+The frontend is the React-based user interface for the Expense Tracker application. It is maintained separately from the Node.js/Express backend and is served by Nginx in the containerized deployment.
 
-## Available Scripts
+## Technology
 
-In the project directory, you can run:
+- React 18
+- Create React App / `react-scripts`
+- React Router
+- Material UI and React Bootstrap
+- Axios for HTTP requests
+- Nginx for serving the production build and proxying API requests
 
-### `npm start`
+## Project location
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+`app/frontend/` contains the React application source, public assets, package manifest and frontend environment files.
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+The application source is under `src/`. The production Nginx configuration is maintained at `app/frontend/nginx.conf`, and the multi-stage frontend image definition is `docker/frontend/Dockerfile`.
 
-### `npm test`
+## Local development
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+From this directory:
 
-### `npm run build`
+```bash
+npm ci
+npm start
+```
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+Create React App starts the development server. The default development URL is `http://localhost:3000`, unless that port is already in use.
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+The repository includes `.env.development` with a local API URL setting. Keep environment-specific values appropriate to the environment in which the frontend is being run. Do not place credentials, tokens or other secrets in React environment variables: values embedded in a browser application must be treated as public.
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+## Available checks and build
 
-### `npm run eject`
+Run the frontend test runner:
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+```bash
+npm test
+```
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+Create an optimized production build:
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+```bash
+npm run build
+```
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+The production build is written to the `build/` directory.
 
-## Learn More
+## Container and request flow
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+The frontend Dockerfile uses a multi-stage build:
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+1. A Node.js build stage installs the locked dependencies and runs `npm run build`.
+2. An Nginx runtime stage copies the generated static files into `/usr/share/nginx/html`.
+3. The Nginx configuration listens on port 80 and serves the React application.
 
-### Code Splitting
+The Nginx configuration also proxies requests under `/api/` to the Compose/Kubernetes service hostname `backend` on port `3000`. This allows the browser-facing frontend to send API requests through the frontend web server without needing to address the backend container directly.
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+The `location /` rule falls back to `index.html`, supporting client-side React routes.
 
-### Analyzing the Bundle Size
+## Related project documentation
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+- [Root project overview](../../README.md)
+- [Frontend and full-stack integration — Volume 5](../../docs/Volume-5-Frontend-and-Full-Stack-Integration/README.md)
+- [Docker Fundamentals — Volume 1](../../docs/Volume-1-Docker/README.md)
+- [Docker Compose workflows](../../docker-compose/README.md)
 
-### Making a Progressive Web App
+## Operational boundary
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+This guide describes the frontend files and container configuration in this repository. The actual API endpoint, network reachability and application health depend on the selected runtime environment and should be verified there.

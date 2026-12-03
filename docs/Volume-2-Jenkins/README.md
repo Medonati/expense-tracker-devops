@@ -1,132 +1,39 @@
-# Volume 2 – Jenkins CI
+# Volume 2 — Jenkins and Continuous Integration
 
 ## Overview
 
-This volume documents my journey of learning Jenkins as a Continuous Integration (CI) platform.
+This volume documents Jenkins as the Continuous Integration platform for the Expense Tracker delivery workflow. It covers pipeline architecture, Pipeline as Code, source validation, automated tests, Docker integration, credential handling and artifact publishing.
 
-The focus is on understanding how Jenkins automates software validation, how pipelines are designed, how failures are investigated, and how CI pipelines can produce deployable artifacts.
+## What the volume covers
 
-Unlike traditional tutorials, this documentation captures both the implementation and the engineering decisions made throughout the learning process.
+- Jenkins architecture, administration and tool configuration.
+- Pipeline jobs and Pipeline as Code.
+- Jenkinsfiles and pipelines from source control.
+- Dependency installation and source validation.
+- Automated tests and pipeline troubleshooting.
+- Docker image build and artifact verification.
+- Registry authentication, Jenkins credentials and image publishing.
 
----
+## Pipeline context
 
-## What I Learned
+The repository contains more than one pipeline definition. `Jenkinsfile` documents the Docker Hub publishing workflow, while `Jenkinsfile.ecr` contains the ECR and GitOps-oriented workflow used in the later capstone. Do not assume the two files describe the same execution path; use the pipeline file and build evidence for the specific run being discussed.
 
-* Jenkins architecture and core components
-* Continuous Integration fundamentals
-* Pipeline Jobs vs Freestyle Jobs
-* Jenkins Tool Management
-* Pipeline as Code
-* Jenkinsfiles
-* Jenkins Pipeline from SCM
-* Dependency installation
-* Source validation
-* Automated testing
-* Jenkins/Docker integration
-* Docker artifact creation
-* Docker image verification
-* Docker Hub authentication
-* Jenkins Credentials Store
-* Docker image publishing
-* Authentication vs authorization
-* Reading and troubleshooting pipeline logs
+The later capstone release flow includes validation and tests, frontend/backend image builds, ECR publishing and a GitOps configuration handoff. See [Volume 9](../Volume-9-Production-Like-DevOps-Pipeline/README.md).
 
----
+## Key engineering lessons
 
-## Pipeline Overview
+- CI should automate a process whose steps and expected outcomes are understood.
+- A passing validation or test stage is distinct from a successful deployment.
+- Credentials belong in Jenkins' credential mechanism, not source files.
+- Building an image and publishing it to a registry are separate operations.
+- Pipeline logs are evidence and should be used to investigate failures.
 
-```text
-Developer
-    │
-    ▼
-GitHub Repository
-    │
-    ▼
-Jenkins Pipeline
-    │
-    ├── Install Dependencies
-    ├── Verify Environment
-    ├── Validate Source
-    ├── Run Tests
-    ├── Build Docker Image
-    ├── Verify Docker Artifact
-    ├── Authenticate with Docker Hub
-    └── Push Docker Image
-              │
-              ▼
-Docker Hub
-              │
-              ▼
-medonati/expense-tracker-backend:1.0.0
-```
+## Documentation
 
----
+The individual chapter files preserve pipeline evolution, automated testing, artifact stages and troubleshooting. See [the handbook index](../README.md) for the complete nine-volume sequence.
 
-## Repository Structure
+## Outcome
 
-```text
-Volume-2-Jenkins/
-├── README.md
-├── 01-continuous-integration.md
-├── 02-automated-testing.md
-├── 03-docker-artifacts.md
-├── first-pipeline.md
-├── troubleshooting.md
-└── images/
-```
+**Volume 2 — Jenkins and Continuous Integration: Completed.**
 
----
-
-## Progress
-
-✅ Jenkins Installation
-✅ Jenkins Administration
-✅ Jenkins Tool Management
-✅ First Pipeline
-✅ Pipeline from SCM
-✅ Continuous Integration
-✅ Automated Testing
-✅ Jenkins Docker Access
-✅ Docker Build Stage
-✅ Docker Artifact Verification
-✅ Docker Hub Repository
-✅ Docker Hub Credentials
-✅ Docker Image Push
-⏳ Artifact Management & Versioning
-⏳ Image Security Scanning
-⏳ Continuous Delivery
-⏳ Deployment
-
----
-
-## Current Artifact
-
-```text
-medonati/expense-tracker-backend:1.0.0
-```
-
-The image is successfully published to Docker Hub by Jenkins.
-
----
-
-## Key Takeaways
-
-CI is about validating code automatically before integration.
-
-Automation should be based on a process that is already understood manually.
-
-Jenkins plugins extend Jenkins capabilities, but understanding the underlying process is more important than relying on plugins as black boxes.
-
-Build failures are opportunities to improve the pipeline.
-
-Credentials should be managed securely and should never be committed to source control.
-
-A Docker image can be built locally without being published to a registry.
-
-A registry provides centralized storage and distribution for container artifacts.
-
-The image name identifies the intended repository, while credentials provide authentication and authorization.
-
-Pipeline configuration should eventually be stored alongside the application code.
-
-The goal of CI is not simply to produce a successful build, but to produce a reliable and traceable artifact that can progress toward deployment.
+The Jenkins implementation established automated validation and artifact publishing workflows, later extended through ECR integration and the GitOps-driven capstone release pipeline.

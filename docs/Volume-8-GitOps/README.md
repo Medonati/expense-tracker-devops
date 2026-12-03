@@ -10,9 +10,9 @@ The focus was not simply on installing Argo CD. The practical work explored the 
 
 By the end of this volume, the Expense Tracker application was managed through an Argo CD Application connected to the GitHub repository.
 
-## 2. Learning Objectives
+## 2. Engineering Objectives
 
-The objectives of this volume were to:
+The engineering objectives for this volume were to:
 
 - Understand GitOps principles and architecture.
 - Understand Git as the source of truth for declarative infrastructure and application configuration.
@@ -27,7 +27,7 @@ The objectives of this volume were to:
 
 ## 3. Lab Architecture
 
-The practical implementation used the following components:
+The GitOps implementation used the following components:
 
 | Component | Purpose |
 |---|---|
@@ -143,7 +143,7 @@ This configuration enabled automated synchronization and self-healing while leav
 
 The drift detection exercises explored the difference between the desired state stored in Git and the live state of Kubernetes resources.
 
-The practical work demonstrated how Argo CD identifies differences and how reconciliation restores the desired configuration.
+The implementation demonstrated how Argo CD identifies differences between Git and live resources and how reconciliation restores the declared desired state.
 
 ### 5.5 Security and Operational Practices
 
@@ -248,8 +248,8 @@ Volume-8-GitOps/
 ├── 03-Declarative-Kubernetes-State.md
 ├── 04-GitOps-Tooling-and-Controller-Installation.md
 ├── 05-Connect-Git-to-Kubernetes.md
-├── 06-Automated-Synchronization-and-Reconciliation.md
-├── 07-GitOps-Drift-Detection-and-Recovery.md
+├── 06-automated-synchronization-and-reconciliation.md
+├── 07-drift-detection-and-recovery.md
 ├── 08-GitOps-Security-and-Operational-Practices.md
 ├── 09-End-to-End-GitOps-Workflow.md
 └── README.md
@@ -263,12 +263,12 @@ The README provides the overall volume summary, while the individual milestone d
 
 The Expense Tracker application was successfully integrated with Argo CD and managed through a declarative GitOps workflow.
 
-The practical exercises established an understanding of GitOps architecture, automated synchronization, reconciliation, drift detection, access control and end-to-end deployment verification.
+The implementation established a GitOps delivery workflow covering architecture, automated synchronization, reconciliation, drift detection, access control and end-to-end deployment verification.
 
 Most importantly, the volume demonstrated how a change made in Git can be detected by Argo CD, applied to Kubernetes and independently verified in the running application environment.
 
-The completed work provides the foundation for progressing from GitOps fundamentals toward a more integrated and production-like DevOps delivery pipeline.
+The completed work forms the GitOps foundation used by the final production-like delivery pipeline documented in Volume 9.
 
 ---
 
-**Next Stage:** Volume 9 — Production-Like DevOps Pipeline.
+**Mentorship Status:** Volume 8 is complete, and the final capstone is documented in Volume 9 — Production-Like DevOps Pipeline.
