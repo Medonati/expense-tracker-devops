@@ -267,8 +267,8 @@ The practical exercises established an understanding of GitOps architecture, aut
 
 Most importantly, the volume demonstrated how a change made in Git can be detected by Argo CD, applied to Kubernetes and independently verified in the running application environment.
 
-The completed work provides the foundation for progressing from GitOps fundamentals toward a more integrated and production-like DevOps delivery pipeline.
+The completed work forms the GitOps foundation used by the final production-like delivery pipeline documented in Volume 9.
 
 ---
 
-**Next Stage:** Volume 9 — Production-Like DevOps Pipeline.
+**Mentorship Status:** Volume 8 is complete, and the final capstone is documented in Volume 9 — Production-Like DevOps Pipeline.
