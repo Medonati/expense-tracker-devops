@@ -1,8 +1,8 @@
 # Expense Tracker — DevOps Engineering Portfolio
 
-An end-to-end DevOps engineering project built around a full-stack Expense Tracker application. This repository demonstrates the engineering practices used to build, package, validate, release, deploy and observe an application across local, cloud and Kubernetes lab environments.
+An end-to-end DevOps engineering project demonstrating the design and implementation of a production-style software delivery pipeline around a full-stack Expense Tracker application. It integrates application containerization, automated CI, artifact management, Infrastructure as Code, Kubernetes orchestration, GitOps-based continuous delivery and observability into a traceable release workflow.
 
-The work is documented as a practical engineering journey: implementation, architecture decisions, controlled experiments, troubleshooting, verification evidence and lessons learned.
+The repository preserves the architecture decisions, implementation details, controlled failure investigations, troubleshooting records and verification evidence behind that engineering work.
 
 ## Project overview
 
@@ -64,7 +64,7 @@ Observability configuration:
 Prometheus + Node Exporter + Grafana
 ```
 
-**Important environment distinction:** Kubernetes and Argo CD deployment exercises are performed in a local Minikube lab. The project also contains AWS/Terraform and ECR work. This is a portfolio and learning environment, not a claim that the application is a highly available, hardened production service.
+**Environment and operational boundary:** The delivery workflow follows production-oriented engineering practices. Kubernetes and Argo CD deployment validation was performed in a local Minikube environment, alongside AWS/Terraform and ECR implementation work. This demonstrates a production-style pipeline; it does not claim that the application is currently operating as a highly available, fully hardened production service.
 
 ## What this project demonstrates
 
@@ -154,11 +154,11 @@ Additional project references:
 
 ## Current portfolio focus
 
-The nine-volume mentorship documentation is complete. The next stage is a portfolio-readiness review: refreshing navigation, checking that documentation matches the implementation, validating commands and configuration, and making evidence easy for reviewers to follow.
+The nine-volume engineering implementation and its supporting handbook are complete. The current stage is a portfolio-readiness review: refreshing navigation, checking that documentation matches the implementation, validating commands and configuration, and making evidence easy for reviewers to follow.
 
 ## Production-readiness boundary
 
-This repository demonstrates practical DevOps workflows in learning and lab environments. It does not, by itself, establish production readiness. A real production deployment would require environment-specific validation of security controls, secrets management, dependency remediation, high availability, backups and recovery, access policies, resource sizing, alert delivery and operational ownership.
+This repository demonstrates an integrated, production-style DevOps delivery workflow validated across local, cloud and Kubernetes lab environments. It does not, by itself, establish that a production service is currently running or fully hardened. A real production deployment would require environment-specific validation of security controls, secrets management, dependency remediation, high availability, backups and recovery, access policies, resource sizing, alert delivery and operational ownership.
 
 ---
 
