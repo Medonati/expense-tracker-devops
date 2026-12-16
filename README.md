@@ -1,6 +1,6 @@
 # Expense Tracker — DevOps Engineering Portfolio
 
-! [ Architecture ] ( docs/images/architecture.svg )
+![Architecture](docs/images/architecture.svg)
 
 An end-to-end DevOps engineering project demonstrating the design and implementation of a production-style software delivery pipeline around a full-stack Expense Tracker application. It integrates application containerization, automated CI, artifact management, Infrastructure as Code, Kubernetes orchestration, GitOps-based continuous delivery and observability into a traceable release workflow.
 
